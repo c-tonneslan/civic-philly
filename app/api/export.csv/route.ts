@@ -41,7 +41,8 @@ export async function GET(req: Request) {
     headers: {
       "content-type": "text/csv; charset=utf-8",
       "content-disposition": `attachment; filename="${filename}"`,
-      "cache-control": "no-store",
+      // Public data keyed entirely by the URL; let the CDN absorb repeat exports.
+      "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }
