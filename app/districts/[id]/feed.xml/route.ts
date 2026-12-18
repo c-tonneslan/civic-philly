@@ -20,7 +20,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   return new Response(xml, {
     headers: {
       "content-type": "application/rss+xml; charset=utf-8",
-      "cache-control": "public, max-age=600, s-maxage=600",
+      "cache-control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

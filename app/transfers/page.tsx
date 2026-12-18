@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getTopBuyers } from "@/lib/transfers";
 
-export const dynamic = "force-dynamic";
+// ISR: the data changes once a day (nightly scrape), so render at most
+// once an hour instead of on every request.
+export const revalidate = 3600;
 export const metadata = {
   title: "Top buyers · civic-philly",
   description: "Who's actually buying Philadelphia property right now. Recent deed transfers ranked by buyer.",

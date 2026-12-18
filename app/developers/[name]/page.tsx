@@ -10,7 +10,7 @@ import FollowButton from "@/components/FollowButton";
 // ISR instead of force-dynamic: these pages are listed in the sitemap (thousands
 // of projects/owners/developers), so crawlers were forcing a full DB + SSR
 // render on every hit. Render on first visit, then serve from cache for an hour.
-export const revalidate = 3600;
+export const revalidate = 21600;
 export async function generateStaticParams() {
   return [];
 }

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getOwnerNetworks } from "@/lib/transfers";
 
-export const dynamic = "force-dynamic";
+// ISR: the data changes once a day (nightly scrape), so render at most
+// once an hour instead of on every request.
+export const revalidate = 3600;
 export const metadata = {
   title: "Owner networks · civic-philly",
   description: "Mailing addresses with multiple LLCs registered to them: the shell-LLC pattern catcher.",

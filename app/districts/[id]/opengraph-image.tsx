@@ -2,6 +2,13 @@ import { ImageResponse } from "next/og";
 import { getDistrict, getDistrictOfficial } from "@/lib/context";
 
 export const runtime = "nodejs";
+// Rendering a PNG is the most CPU-expensive thing this app does, and crawlers
+// and link unfurlers request one per page. Cache like the page itself.
+export const revalidate = 21600;
+
+export async function generateStaticParams() {
+  return [];
+}
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

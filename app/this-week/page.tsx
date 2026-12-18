@@ -2,7 +2,9 @@ import Link from "next/link";
 import { getWeekHeadlines } from "@/lib/digest";
 import { TYPE_COLORS, TYPE_LABELS, STATUS_LABELS } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+// ISR: the data changes once a day (nightly scrape), so render at most
+// once an hour instead of on every request.
+export const revalidate = 3600;
 export const metadata = {
   title: "This week in Philly · civic-philly",
   description: "What's new in Philadelphia's housing, transit, zoning, and infrastructure pipeline over the last 7 days.",
