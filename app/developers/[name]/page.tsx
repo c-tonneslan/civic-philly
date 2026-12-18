@@ -7,7 +7,13 @@ import { listProjects } from "@/lib/projects";
 import { STATUS_LABELS, TYPE_COLORS, TYPE_LABELS } from "@/lib/types";
 import FollowButton from "@/components/FollowButton";
 
-export const dynamic = "force-dynamic";
+// ISR instead of force-dynamic: these pages are listed in the sitemap (thousands
+// of projects/owners/developers), so crawlers were forcing a full DB + SSR
+// render on every hit. Render on first visit, then serve from cache for an hour.
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ name: string }> }): Promise<Metadata> {
   const { name } = await params;

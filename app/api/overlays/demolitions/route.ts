@@ -15,6 +15,6 @@ export async function GET() {
   }));
   return NextResponse.json(
     { type: "FeatureCollection", features },
-    { headers: { "cache-control": "public, max-age=3600" } },
+    { headers: { "cache-control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" } },
   );
 }
