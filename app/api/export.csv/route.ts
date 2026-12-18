@@ -17,7 +17,9 @@ function csvEscape(v: unknown): string {
   // (or a leading tab/CR) as a formula. Prefix a single quote to neutralise it
   // before the CSV quoting below. Values here are civic data, but source_url /
   // name are free-text and could carry a crafted payload.
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  // Numbers are exempt: pg returns NUMERIC columns as strings, and a plain
+  // negative number like a longitude (-75.16) is not a formula.
+  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(s)) s = `'${s}`;
   if (s.includes(",") || s.includes("\"") || s.includes("\n")) {
     return `"${s.replace(/"/g, '""')}"`;
   }
